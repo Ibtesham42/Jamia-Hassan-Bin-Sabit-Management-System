@@ -2,7 +2,11 @@ import React from 'react';
 import { Users, GraduationCap, CreditCard, TrendingUp } from 'lucide-react';
 import { LocalDatabase } from '../utils/database';
 
-const Dashboard: React.FC = () => {
+interface DashboardProps {
+  onNavigate: (page: 'students' | 'teachers' | 'fees' | 'reports') => void;
+}
+
+const Dashboard: React.FC<DashboardProps> = ({ onNavigate }) => {
   const students = LocalDatabase.getAllStudents();
   const teachers = LocalDatabase.getAllTeachers();
   const feeRecords = LocalDatabase.getAllFeeRecords();
@@ -122,19 +126,31 @@ const Dashboard: React.FC = () => {
           </div>
           <div className="card-content">
             <div style={{ display: 'flex', flexDirection: 'column', gap: '1rem' }}>
-              <button className="btn btn-primary">
+              <button
+                className="btn btn-primary"
+                onClick={() => onNavigate('students')}
+              >
                 <GraduationCap size={16} />
                 Add New Student
               </button>
-              <button className="btn btn-success">
+              <button
+                className="btn btn-success"
+                onClick={() => onNavigate('teachers')}
+              >
                 <Users size={16} />
                 Add New Teacher
               </button>
-              <button className="btn btn-secondary">
+              <button
+                className="btn btn-secondary"
+                onClick={() => onNavigate('fees')}
+              >
                 <CreditCard size={16} />
                 Record Fee Payment
               </button>
-              <button className="btn btn-secondary">
+              <button
+                className="btn btn-secondary"
+                onClick={() => onNavigate('reports')}
+              >
                 <TrendingUp size={16} />
                 View Reports
               </button>

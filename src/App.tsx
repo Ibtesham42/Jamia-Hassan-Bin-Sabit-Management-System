@@ -35,7 +35,7 @@ const App: React.FC = () => {
   const renderContent = () => {
     switch (currentPage) {
       case 'dashboard':
-        return <Dashboard />;
+        return <Dashboard onNavigate={setCurrentPage} />;
       case 'students':
         return <StudentManagement />;
       case 'teachers':
@@ -47,7 +47,7 @@ const App: React.FC = () => {
       case 'import-export':
         return <ImportExport />;
       default:
-        return <Dashboard />;
+        return <Dashboard onNavigate={setCurrentPage} />;
     }
   };
 
