@@ -61,13 +61,25 @@ export const printElement = (elementId: string, title?: string) => {
               margin: 0;
               padding: 0;
             }
-            
+
             .no-print {
               display: none !important;
             }
-            
+
             @page {
               margin: 1cm;
+              size: A4;
+            }
+
+            /* Page break styles */
+            [style*="pageBreakAfter: always"] {
+              page-break-after: always;
+            }
+
+            /* Ensure receipt copies don't break in the middle */
+            .receipt-copy {
+              page-break-inside: avoid;
+              page-break-before: auto;
             }
           }
         </style>
