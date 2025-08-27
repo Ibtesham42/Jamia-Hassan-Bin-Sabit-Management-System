@@ -1,14 +1,16 @@
 import React, { useState } from 'react';
-import { 
-  Users, 
-  GraduationCap, 
-  CreditCard, 
-  FileText, 
-  Upload, 
-  Download, 
+import {
+  Users,
+  GraduationCap,
+  CreditCard,
+  FileText,
+  Upload,
+  Download,
   BarChart3,
   Settings,
-  Home
+  Home,
+  TrendingUp,
+  CreditCard as IdCard
 } from 'lucide-react';
 
 import Dashboard from './components/Dashboard';
@@ -17,8 +19,10 @@ import TeacherManagement from './components/TeacherManagement';
 import FeeManagement from './components/FeeManagement';
 import Reports from './components/Reports';
 import ImportExport from './components/ImportExport';
+import StudentPromotion from './components/StudentPromotion';
+import IdCardGenerator from './components/IdCardGenerator';
 
-type Page = 'dashboard' | 'students' | 'teachers' | 'fees' | 'reports' | 'import-export';
+type Page = 'dashboard' | 'students' | 'teachers' | 'fees' | 'reports' | 'import-export' | 'promotion' | 'id-cards';
 
 const App: React.FC = () => {
   const [currentPage, setCurrentPage] = useState<Page>('dashboard');
@@ -28,6 +32,8 @@ const App: React.FC = () => {
     { id: 'students', label: 'Student Management', icon: GraduationCap },
     { id: 'teachers', label: 'Teacher Management', icon: Users },
     { id: 'fees', label: 'Fee Management', icon: CreditCard },
+    { id: 'promotion', label: 'Student Promotion', icon: TrendingUp },
+    { id: 'id-cards', label: 'ID Card Generator', icon: IdCard },
     { id: 'reports', label: 'Reports & Statistics', icon: BarChart3 },
     { id: 'import-export', label: 'Import / Export', icon: Upload },
   ];
@@ -42,6 +48,10 @@ const App: React.FC = () => {
         return <TeacherManagement />;
       case 'fees':
         return <FeeManagement />;
+      case 'promotion':
+        return <StudentPromotion />;
+      case 'id-cards':
+        return <IdCardGenerator />;
       case 'reports':
         return <Reports />;
       case 'import-export':
