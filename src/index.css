@@ -30,6 +30,21 @@ body {
   z-index: 100;
 }
 
+/* Logo styles */
+.logo-placeholder {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.logo-placeholder img {
+  transition: transform 0.2s ease;
+}
+
+.logo-placeholder img:hover {
+  transform: scale(1.05);
+}
+
 .header-content {
   display: flex;
   justify-content: space-between;

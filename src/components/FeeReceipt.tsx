@@ -36,11 +36,18 @@ const FeeReceipt: React.FC<FeeReceiptProps> = ({ record, onClose }) => {
           <div id="receipt-content" style={{ padding: '2rem', background: 'white' }}>
             {/* Receipt Header */}
             <div style={{ textAlign: 'center', marginBottom: '2rem', borderBottom: '2px solid #333', paddingBottom: '1rem' }}>
-              <h1 style={{ 
-                fontSize: '2rem', 
-                fontWeight: 'bold', 
-                color: '#2c3e50', 
-                margin: '0 0 0.5rem 0' 
+              <div style={{ display: 'flex', justifyContent: 'center', marginBottom: '1rem' }}>
+                <img
+                  src="/logo-placeholder.svg"
+                  alt="School Logo"
+                  style={{ width: '80px', height: '80px' }}
+                />
+              </div>
+              <h1 style={{
+                fontSize: '2rem',
+                fontWeight: 'bold',
+                color: '#2c3e50',
+                margin: '0 0 0.5rem 0'
               }}>
                 Jamia Hassan Bin Sabit (RZ.)
               </h1>

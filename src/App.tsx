@@ -55,9 +55,18 @@ const App: React.FC = () => {
     <div className="app">
       <header className="header">
         <div className="header-content">
-          <div className="school-info">
-            <h1>Jamia Hassan Bin Sabit (RZ.)</h1>
-            <p>Wadi-e-Aman Eidgah Mohalla, Ekhatha, Madhubani Bihar</p>
+          <div style={{ display: 'flex', alignItems: 'center', gap: '1rem' }}>
+            <div className="logo-placeholder">
+              <img
+                src="/logo-placeholder.svg"
+                alt="School Logo"
+                style={{ width: '50px', height: '50px' }}
+              />
+            </div>
+            <div className="school-info">
+              <h1>Jamia Hassan Bin Sabit (RZ.)</h1>
+              <p>Wadi-e-Aman Eidgah Mohalla, Ekhatha, Madhubani Bihar</p>
+            </div>
           </div>
           <div className="school-info">
             <p>School Management System</p>
