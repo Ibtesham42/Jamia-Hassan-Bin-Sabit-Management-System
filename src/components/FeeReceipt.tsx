@@ -1,6 +1,7 @@
 import React from 'react';
 import { X, Printer, Download } from 'lucide-react';
 import { FeeRecord } from '../types';
+import { printElement } from '../utils/print';
 
 interface FeeReceiptProps {
   record: FeeRecord;
@@ -9,40 +10,7 @@ interface FeeReceiptProps {
 
 const FeeReceipt: React.FC<FeeReceiptProps> = ({ record, onClose }) => {
   const handlePrint = () => {
-    // Hide all elements except the receipt
-    const originalContents = document.body.innerHTML;
-    const receiptElement = document.getElementById('receipt-content');
-
-    if (receiptElement) {
-      const printContents = receiptElement.innerHTML;
-      document.body.innerHTML = `
-        <html>
-          <head>
-            <title>Fee Receipt - ${record.rollNumber} - ${record.month} ${record.year}</title>
-            <style>
-              body {
-                font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', sans-serif;
-                margin: 0;
-                padding: 20px;
-                background: white;
-              }
-              .no-print { display: none !important; }
-              @media print {
-                body { margin: 0; padding: 0; }
-                .no-print { display: none !important; }
-              }
-            </style>
-          </head>
-          <body>
-            ${printContents}
-          </body>
-        </html>
-      `;
-
-      window.print();
-      document.body.innerHTML = originalContents;
-      window.location.reload(); // Reload to restore React functionality
-    }
+    printElement('receipt-content', `Fee Receipt - ${record.rollNumber} - ${record.month} ${record.year}`);
   };
 
   const receiptDate = new Date().toLocaleDateString('en-IN');
