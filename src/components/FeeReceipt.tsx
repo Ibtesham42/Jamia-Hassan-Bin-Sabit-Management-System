@@ -1,6 +1,5 @@
-import React, { useRef } from 'react';
+import React from 'react';
 import { X, Printer, Download } from 'lucide-react';
-import { useReactToPrint } from 'react-to-print';
 import { FeeRecord } from '../types';
 
 interface FeeReceiptProps {
@@ -9,15 +8,42 @@ interface FeeReceiptProps {
 }
 
 const FeeReceipt: React.FC<FeeReceiptProps> = ({ record, onClose }) => {
-  const receiptRef = useRef<HTMLDivElement>(null);
+  const handlePrint = () => {
+    // Hide all elements except the receipt
+    const originalContents = document.body.innerHTML;
+    const receiptElement = document.getElementById('receipt-content');
 
-  const handlePrint = useReactToPrint({
-    content: () => receiptRef.current,
-    documentTitle: `Fee Receipt - ${record.rollNumber} - ${record.month} ${record.year}`,
-    onAfterPrint: () => {
-      console.log('Receipt printed successfully');
+    if (receiptElement) {
+      const printContents = receiptElement.innerHTML;
+      document.body.innerHTML = `
+        <html>
+          <head>
+            <title>Fee Receipt - ${record.rollNumber} - ${record.month} ${record.year}</title>
+            <style>
+              body {
+                font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', sans-serif;
+                margin: 0;
+                padding: 20px;
+                background: white;
+              }
+              .no-print { display: none !important; }
+              @media print {
+                body { margin: 0; padding: 0; }
+                .no-print { display: none !important; }
+              }
+            </style>
+          </head>
+          <body>
+            ${printContents}
+          </body>
+        </html>
+      `;
+
+      window.print();
+      document.body.innerHTML = originalContents;
+      window.location.reload(); // Reload to restore React functionality
     }
-  });
+  };
 
   const receiptDate = new Date().toLocaleDateString('en-IN');
   const receiptNumber = `RCP${Date.now().toString().slice(-8)}`;
@@ -39,7 +65,7 @@ const FeeReceipt: React.FC<FeeReceiptProps> = ({ record, onClose }) => {
         </div>
 
         <div className="modal-content">
-          <div ref={receiptRef} style={{ padding: '2rem', background: 'white' }}>
+          <div id="receipt-content" style={{ padding: '2rem', background: 'white' }}>
             {/* Receipt Header */}
             <div style={{ textAlign: 'center', marginBottom: '2rem', borderBottom: '2px solid #333', paddingBottom: '1rem' }}>
               <h1 style={{ 
